@@ -1,0 +1,13 @@
+text,sentiment,toxic,source
+"Thợ đến đúng giờ, làm nhanh, giá hợp lý",POSITIVE,0,real
+"Sửa xong chạy ổn, sẽ gọi lại lần sau",POSITIVE,0,real
+"tho lam nhanh gia hop ly",POSITIVE,0,real
+"Thợ đến lúc 10h, làm xong lúc 11h, bình thường",NEUTRAL,0,real
+"Hẹn 9h mà 11h mới tới, làm ẩu, rất thất vọng",NEGATIVE,0,real
+"Giá cao hơn báo ban đầu, mong shop xem lại",NEGATIVE,0,real
+"Thợ làm hỏng ống nước nhà tôi, quá tệ",NEGATIVE,0,real
+"Giá mắc kinh khủng mà làm chẳng ra gì",NEGATIVE,0,real
+"Thằng thợ ngu như bò, làm hỏng hết",NEGATIVE,1,real
+"đồ óc chó, đừng bao giờ gọi thợ này",NEGATIVE,1,real
+"dm thợ gì mà làm ăn như cc",NEGATIVE,1,real
+"Mày mà còn tới nhà tao là tao đập chết",NEGATIVE,1,real

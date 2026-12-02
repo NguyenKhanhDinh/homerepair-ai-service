@@ -1,0 +1,7 @@
+models/
+data/*.csv
+!data/own_reviews_template.csv
+reports/
+venv/
+__pycache__/
+out_*/
