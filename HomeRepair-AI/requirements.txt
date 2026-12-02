@@ -8,5 +8,6 @@ numpy
 underthesea
 fastapi
 uvicorn
+huggingface_hub
 requests
 pymysql

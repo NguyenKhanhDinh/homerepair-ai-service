@@ -3,6 +3,8 @@ QUAN TRỌNG: train, evaluate và server phải dùng CHUNG hàm segment() này,
 nếu không model sẽ nhận đầu vào khác lúc train và chạy kém đi."""
 import os
 import re
+import shutil
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -12,9 +14,10 @@ LABELS = {
     "toxic": ["CLEAN", "TOXIC"],
 }
 BASE_MODEL = "vinai/phobert-base-v2"
+DEFAULT_HF_REPO = "khanhdinhthpt/Repair-FixHome"
 MAX_LEN = 128
 DATA_DIR = "data"
-MODEL_DIR = "models"
+MODEL_DIR = os.environ.get("REVIEW_AI_MODEL_DIR", "models").strip() or "models"
 
 _segmenter = None
 
@@ -68,6 +71,51 @@ def load_split(task, split, sources=("public", "own")):
             f"Không thấy dữ liệu cho task={task}, split={split}, sources={sources} trong '{DATA_DIR}/'. "
             "Chạy prepare_data.py (và make_splits.py nếu có dữ liệu riêng) trước.")
     return pd.concat(frames, ignore_index=True)
+
+
+def ensure_models(model_dir=None):
+    """Đảm bảo có sẵn model_sentiment và calibration.json trong model_dir; thiếu thì tải từ HF."""
+    target_dir = (model_dir or MODEL_DIR).strip() or "models"
+    sentiment_dir = os.path.join(target_dir, "model_sentiment")
+    calib_path = os.path.join(target_dir, "calibration.json")
+    has_sentiment = os.path.isdir(sentiment_dir) and any(
+        os.path.exists(os.path.join(sentiment_dir, f)) for f in ("config.json", "model.safetensors", "pytorch_model.bin")
+    )
+    has_calib = os.path.isfile(calib_path)
+    if has_sentiment and has_calib:
+        return target_dir
+
+    from huggingface_hub import snapshot_download
+
+    repo_id = os.environ.get("REVIEW_AI_HF_REPO", DEFAULT_HF_REPO).strip() or DEFAULT_HF_REPO
+    revision = os.environ.get("REVIEW_AI_HF_REVISION", "").strip() or None
+    token = os.environ.get("HF_TOKEN", "").strip() or None
+
+    os.makedirs(target_dir, exist_ok=True)
+    patterns = []
+    if not has_sentiment:
+        patterns.append("sentiment/*")
+    if not has_calib:
+        patterns.append("calibration.json")
+
+    print(f"[Model] Đang tải {', '.join(patterns)} từ Hugging Face repo '{repo_id}'...")
+    with tempfile.TemporaryDirectory(prefix="hf_dl_", dir=target_dir) as tmp_dir:
+        snapshot_download(
+            repo_id=repo_id,
+            revision=revision,
+            token=token,
+            local_dir=tmp_dir,
+            allow_patterns=patterns,
+        )
+        dl_sentiment = os.path.join(tmp_dir, "sentiment")
+        if not has_sentiment and os.path.isdir(dl_sentiment):
+            if os.path.isdir(sentiment_dir):
+                shutil.rmtree(sentiment_dir)
+            shutil.copytree(dl_sentiment, sentiment_dir)
+        dl_calib = os.path.join(tmp_dir, "calibration.json")
+        if not has_calib and os.path.isfile(dl_calib):
+            shutil.copy2(dl_calib, calib_path)
+    return target_dir
 
 
 def load_model(task, device=None):

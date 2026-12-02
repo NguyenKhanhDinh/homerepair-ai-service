@@ -1,0 +1,17 @@
+.env
+**/.env
+.idea/
+**/.idea/
+venv/
+**/venv/
+.venv/
+**/.venv/
+models/
+**/models/
+__pycache__/
+**/__pycache__/
+*.pyc
+**/out_*/
+**/reports/
+**/data/*.csv
+!HomeRepair-AI/data/own_reviews_template.csv
