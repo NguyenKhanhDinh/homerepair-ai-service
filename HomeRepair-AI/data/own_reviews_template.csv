@@ -1,13 +1,156 @@
 text,sentiment,toxic,source
 "Thợ đến đúng giờ, làm nhanh, giá hợp lý",POSITIVE,0,real
 "Sửa xong chạy ổn, sẽ gọi lại lần sau",POSITIVE,0,real
-"tho lam nhanh gia hop ly",POSITIVE,0,real
+tho lam nhanh gia hop ly,POSITIVE,0,real
 "Thợ đến lúc 10h, làm xong lúc 11h, bình thường",NEUTRAL,0,real
 "Hẹn 9h mà 11h mới tới, làm ẩu, rất thất vọng",NEGATIVE,0,real
 "Giá cao hơn báo ban đầu, mong shop xem lại",NEGATIVE,0,real
 "Thợ làm hỏng ống nước nhà tôi, quá tệ",NEGATIVE,0,real
-"Giá mắc kinh khủng mà làm chẳng ra gì",NEGATIVE,0,real
+Giá mắc kinh khủng mà làm chẳng ra gì,NEGATIVE,0,real
 "Thằng thợ ngu như bò, làm hỏng hết",NEGATIVE,1,real
 "đồ óc chó, đừng bao giờ gọi thợ này",NEGATIVE,1,real
-"dm thợ gì mà làm ăn như cc",NEGATIVE,1,real
-"Mày mà còn tới nhà tao là tao đập chết",NEGATIVE,1,real
+dm thợ gì mà làm ăn như cc,NEGATIVE,1,real
+Mày mà còn tới nhà tao là tao đập chết,NEGATIVE,1,real
+"Anh thợ nhiệt tình, kiểm tra kỹ càng rồi mới báo giá",POSITIVE,0,real
+"Sửa máy lạnh mát lạnh luôn, thái độ rất lễ phép",POSITIVE,0,real
+"Dịch vụ tốt, dọn dẹp sạch sẽ sau khi sửa xong",POSITIVE,0,real
+"Tư vấn rõ ràng, không vẽ thêm chi phí phát sinh",POSITIVE,0,real
+"thợ làm có tâm, giải thích nguyên nhân rất dễ hiểu",POSITIVE,0,real
+"Đến sớm hơn hẹn 10 phút, xử lý sự cố gọn gàng",POSITIVE,0,real
+"Giá cả phải chăng so với mặt bằng chung, rất ưng",POSITIVE,0,real
+"Thay linh kiện chính hãng, có bảo hành đầy đủ",POSITIVE,0,real
+"sua nhanh gon, gia mem, rat hai long",POSITIVE,0,real
+"Đặt lịch nhanh, thợ tới liền trong buổi sáng",POSITIVE,0,real
+"Làm việc chuyên nghiệp, mang đủ đồ nghề",POSITIVE,0,real
+Rất hài lòng với chất lượng sửa chữa lần này,POSITIVE,0,real
+"Thợ vui vẻ, hỗ trợ kiểm tra thêm mấy ổ điện miễn phí",POSITIVE,0,real
+"Sửa cửa cuốn êm ru, không còn tiếng kêu lạ nữa",POSITIVE,0,real
+"Hỗ trợ ngoài giờ mà vẫn giữ nguyên giá, cảm ơn shop",POSITIVE,0,real
+"Tay nghề cao, nhìn qua là biết lỗi ở đâu ngay",POSITIVE,0,real
+"Ổn áp lắm, chắc chắn sẽ giới thiệu cho bạn bè",POSITIVE,0,real
+"Chốt kèo nhanh gọn, thợ làm cẩn thận từng chút",POSITIVE,0,real
+"Thợ đến kiểm tra, báo giá xong mình hẹn lại tuần sau",NEUTRAL,0,real
+"Sửa được rồi, cũng giống mấy chỗ khác",NEUTRAL,0,real
+"Thợ làm xong trong khoảng 45 phút, chưa dùng thử lâu",NEUTRAL,0,real
+"Giá bình thường, dịch vụ ở mức tạm ổn",NEUTRAL,0,real
+Hôm nay đông khách nên thợ tới hơi muộn chút nhưng vẫn sửa xong,NEUTRAL,0,real
+"Mới sửa hôm qua, để dùng thêm vài ngày xem sao",NEUTRAL,0,real
+"Thợ ít nói, tập trung làm, xong việc rồi đi về",NEUTRAL,0,real
+"Chức năng hoạt động lại bình thường, không có gì đặc biệt",NEUTRAL,0,real
+"sua tam on, chua thay loi gi them",NEUTRAL,0,real
+"Có hóa đơn đầy đủ, quy trình làm việc bình thường",NEUTRAL,0,real
+"Thợ báo cần thay thêm van, mình đồng ý làm luôn",NEUTRAL,0,real
+"Dịch vụ trung bình, đáp ứng đủ nhu cầu cơ bản",NEUTRAL,0,real
+"Hẹn buổi sáng mà chiều mới thấy thợ, mất thời gian chờ đợi",NEGATIVE,0,real
+"Sửa xong được hai ngày lại bị lỗi cũ, khá thất vọng",NEGATIVE,0,real
+"Báo giá mập mờ, lúc tính tiền lại đội lên khá nhiều",NEGATIVE,0,real
+"Thợ làm hơi ẩu, để lại nhiều vết bẩn trên sàn nhà",NEGATIVE,0,real
+Thái độ nhân viên tư vấn chưa được thân thiện cho lắm,NEGATIVE,0,real
+Giá cao mà chất lượng sửa chưa tương xứng,NEGATIVE,0,real
+Gọi hỗ trợ bảo hành nhưng phản hồi khá chậm,NEGATIVE,0,real
+"Thợ đến xem qua loa rồi báo không sửa được, hơi buồn",NEGATIVE,0,real
+"lam lau ma chua xong, hoi that vong",NEGATIVE,0,real
+"Ốc vít bắt chưa chặt, dùng một lúc đã lỏng ra",NEGATIVE,0,real
+Không thông báo trước khi đổi giờ hẹn làm lỡ việc của mình,NEGATIVE,0,real
+"Dùng linh kiện nhìn không chắc chắn lắm, không yên tâm",NEGATIVE,0,real
+Sửa đường ống xong vẫn bị rỉ nước nhẹ,NEGATIVE,0,real
+"Tư vấn một đằng làm một nẻo, trải nghiệm không tốt",NEGATIVE,0,real
+Khá bực mình vì thợ không gọi trước khi tới,NEGATIVE,0,real
+Chi phí sửa gần bằng mua mới mà dùng không bền,NEGATIVE,0,real
+"Làm việc thiếu cẩn thận, làm trầy xước tủ của nhà tôi",NEGATIVE,0,real
+Sẽ không quay lại vì dịch vụ chưa đạt kỳ vọng,NEGATIVE,0,real
+"Làm ăn như cứt, sửa xong còn hỏng nặng hơn",NEGATIVE,1,real
+"Đồ lừa đảo khốn nạn, chặt chém khách không ghê tay",NEGATIVE,1,real
+"Thợ gì mà ngu vãi, đụng đâu hỏng đấy",NEGATIVE,1,real
+"dm làm ăn bố láo, hẹn cho cố rồi bùng kèo",NEGATIVE,1,real
+"Cút mẹ đi, gọi lần nữa tao đánh cho vỡ mặt",NEGATIVE,1,real
+"Bọn làm ăn mất dạy, lấy tiền xong là lặn mất tăm",NEGATIVE,1,real
+"Đồ khùng, sửa kiểu chó gì mà chập điện cả nhà",NEGATIVE,1,real
+"vkl thợ dỏm, chém giá trên trời dưới đất",NEGATIVE,1,real
+"Thằng này làm ăn gian dối, gặp lại là tao không tha",NEGATIVE,1,real
+"Cái loại thợ vô tích sự, cút khỏi nhà tao ngay",NEGATIVE,1,real
+"Làm ăn như cc, tốn tiền rước bực vào người",NEGATIVE,1,real
+Đm chúng mày làm ăn kiểu này thì dẹp tiệm đi cho rồi,NEGATIVE,1,real
+"dich vu tot, don dep sach se sau khi sua xong",POSITIVE,0,real
+"tu van ro rang, khong ve them chi phi phat sinh",POSITIVE,0,real
+"Thợ làm có tâm, giải thích nguyên nhân rất dễ hiểu",POSITIVE,0,real
+"tho lam co tam, giai thich nguyen nhan rat de hieu",POSITIVE,0,real
+"den som hon hen 10 phut, xu ly su co gon gang",POSITIVE,0,real
+"gia ca phai chang so voi mat bang chung, rat ung",POSITIVE,0,real
+"thay linh kien chinh hang, co bao hanh day du",POSITIVE,0,real
+"dat lich nhanh, tho toi lien trong buoi sang",POSITIVE,0,real
+"lam viec chuyen nghiep, mang du do nghe",POSITIVE,0,real
+rat hai long voi chat luong sua chua lan nay,POSITIVE,0,real
+"tho vui ve, ho tro kiem tra them may o dien mien phi",POSITIVE,0,real
+"sua cua cuon em ru, khong con tieng keu la nua",POSITIVE,0,real
+"tay nghe cao, nhin qua la biet loi o dau ngay",POSITIVE,0,real
+"sua duoc roi, cung giong may cho khac",NEUTRAL,0,real
+"gia binh thuong, dich vu o muc tam on",NEUTRAL,0,real
+hom nay dong khach nen tho toi hoi muon chut nhung van sua xong,NEUTRAL,0,real
+"moi sua hom qua, de dung them vai ngay xem sao",NEUTRAL,0,real
+"tho it noi, tap trung lam, xong viec roi di ve",NEUTRAL,0,real
+"chuc nang hoat dong lai binh thuong, khong co gi dac biet",NEUTRAL,0,real
+"co hoa don day du, quy trinh lam viec binh thuong",NEUTRAL,0,real
+"dich vu trung binh, dap ung du nhu cau co ban",NEUTRAL,0,real
+"bao gia map mo, luc tinh tien lai doi len kha nhieu",NEGATIVE,0,real
+"tho lam hoi au, de lai nhieu vet ban tren san nha",NEGATIVE,0,real
+thai do nhan vien tu van chua duoc than thien cho lam,NEGATIVE,0,real
+gia cao ma chat luong sua chua tuong xung,NEGATIVE,0,real
+goi ho tro bao hanh nhung phan hoi kha cham,NEGATIVE,0,real
+"oc vit bat chua chat, dung mot luc da long ra",NEGATIVE,0,real
+sua duong ong xong van bi ri nuoc nhe,NEGATIVE,0,real
+kha buc minh vi tho khong goi truoc khi toi,NEGATIVE,0,real
+"lam viec thieu can than, lam tray xuoc tu cua nha toi",NEGATIVE,0,real
+se khong quay lai vi dich vu chua dat ky vong,NEGATIVE,0,real
+"do lua dao khon nan, chat chem khach khong ghe tay",NEGATIVE,1,real
+"cut me di, goi lan nua tao danh cho vo mat",NEGATIVE,1,real
+"bon lam an mat day, lay tien xong la lan mat tam",NEGATIVE,1,real
+"do khung, sua kieu cho gi ma chap dien ca nha",NEGATIVE,1,real
+"vkl tho dom, chem gia tren troi duoi dat",NEGATIVE,1,real
+"thang nay lam an gian doi, gap lai la tao khong tha",NEGATIVE,1,real
+"lam an nhu cc, ton tien ruoc buc vao nguoi",NEGATIVE,1,real
+dm chung may lam an kieu nay thi dep tiem di cho roi,NEGATIVE,1,real
+"Thợ sửa rất có tâm, báo đúng bệnh không vẽ vời",POSITIVE,0,real
+"tho sua rat co tam, bao dung benh khong ve voi",POSITIVE,0,real
+"Lắp đặt gọn gàng, chạy êm ru, rất hài lòng",POSITIVE,0,real
+"lap dat gon gang, chay em ru, rat hai long",POSITIVE,0,real
+"Gọi phát có mặt ngay trong 30 phút, quá nhiệt tình",POSITIVE,0,real
+"goi phat co mat ngay trong 30 phut, qua nhiet tinh",POSITIVE,0,real
+Giá rẻ hơn chỗ khác mà bảo hành tận 6 tháng,POSITIVE,0,real
+gia re hon cho khac ma bao hanh tan 6 thang,POSITIVE,0,real
+"Anh thợ lễ phép, làm xong còn lau dọn sạch sẽ",POSITIVE,0,real
+"anh tho le phep, lam xong con lau don sach se",POSITIVE,0,real
+"Sửa máy giặt xong chạy vắt cực êm, 10 điểm",POSITIVE,0,real
+"sua may giat xong chay vat cuc em, 10 diem",POSITIVE,0,real
+"Thợ đến đúng hẹn, sửa xong hoạt động bình thường",NEUTRAL,0,real
+"tho den dung hen, sua xong hoat dong binh thuong",NEUTRAL,0,real
+"Giá cả bình thường, không rẻ cũng không đắt",NEUTRAL,0,real
+"gia ca binh thuong, khong re cung khong dat",NEUTRAL,0,real
+"Mới thay linh kiện xong, để theo dõi thêm vài hôm",NEUTRAL,0,real
+"moi thay linh kien xong, de theo doi them vai hom",NEUTRAL,0,real
+Thợ làm hơi lâu một chút nhưng kết quả tạm ổn,NEUTRAL,0,real
+tho lam hoi lau mot chut nhung ket qua tam on,NEUTRAL,0,real
+"Quy trình bình thường, có phiếu thu đầy đủ",NEUTRAL,0,real
+"quy trinh binh thuong, co phieu thu day du",NEUTRAL,0,real
+"Hẹn sáng mà chiều mới qua, làm lỡ hết công việc",NEGATIVE,0,real
+"hen sang ma chieu moi qua, lam lo het cong viec",NEGATIVE,0,real
+Sửa chưa được một tuần đã hư lại chỗ cũ,NEGATIVE,0,real
+sua chua duoc mot tuan da hu lai cho cu,NEGATIVE,0,real
+Báo một giá lúc làm xong lại thu thêm đủ thứ tiền,NEGATIVE,0,real
+bao mot gia luc lam xong lai thu them du thu tien,NEGATIVE,0,real
+"Thợ làm ẩu quá, dây điện nối sơ sài nhìn rất nguy hiểm",NEGATIVE,0,real
+"tho lam au qua, day dien noi so sai nhin rat nguy hiem",NEGATIVE,0,real
+Nhắn tin hỏi bảo hành mà cả ngày không thấy trả lời,NEGATIVE,0,real
+nhan tin hoi bao hanh ma ca ngay khong thay tra loi,NEGATIVE,0,real
+"Thái độ cộc lốc, hỏi gì cũng trả lời qua loa",NEGATIVE,0,real
+"thai do coc loc, hoi gi cung tra loi qua loa",NEGATIVE,0,real
+"Làm ăn như cứt, lấy tiền xong phủi trách nhiệm",NEGATIVE,1,real
+"lam an nhu cut, lay tien xong phui trach nhiem",NEGATIVE,1,real
+"Thằng thợ mất dạy, sửa hỏng đồ nhà tao rồi cãi cố",NEGATIVE,1,real
+"thang tho mat day, sua hong do nha tao roi cai co",NEGATIVE,1,real
+"dm bọn lừa đảo, chém giá cắt cổ",NEGATIVE,1,real
+"dm bon lua dao, chem gia cat co",NEGATIVE,1,real
+"Đồ óc chó, làm ăn kiểu này sớm muộn cũng dẹp tiệm",NEGATIVE,1,real
+"do oc cho, lam an kieu nay som muon cung dep tiem",NEGATIVE,1,real
+"Cút mẹ chúng mày đi, đừng để tao gặp lại ngoài đường",NEGATIVE,1,real
+"cut me chung may di, dung de tao gap lai ngoai duong",NEGATIVE,1,real

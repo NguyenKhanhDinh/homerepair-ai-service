@@ -56,7 +56,7 @@ try {
     Write-Host ">>> Dat cac bien moi truong sau cho Tomcat (Run > Edit Configurations > Tomcat > Environment variables):" -ForegroundColor Yellow
     Write-Host "    REVIEW_AI_URL=http://localhost:$port" -ForegroundColor Cyan
     Write-Host "    REVIEW_AI_MODEL=phobert-review-v1" -ForegroundColor Cyan
-    Write-Host "    REVIEW_AI_AUTO_HIDE_THRESHOLD=0.85   (tuy chon)" -ForegroundColor Cyan
+    Write-Host "    REVIEW_AI_AUTO_HIDE_THRESHOLD=0.85   (mac dinh; co the tuy chinh)" -ForegroundColor Cyan
     Write-Host ""
 
     # Dung python -m uvicorn de tranh loi launcher .exe neu thu muc venv vua duoc di chuyen

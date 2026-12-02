@@ -13,6 +13,8 @@ from common import LABELS, MODEL_DIR, load_model, load_split, predict_logits
 from metrics import (ece, fit_temperature, nll, precision_recall_at, print_report,
                      print_threshold_table, softmax, threshold_for_precision)
 
+AUTO_HIDE_MIN_THRESHOLD = 0.85
+
 ap = argparse.ArgumentParser()
 ap.add_argument("task", choices=list(LABELS))
 ap.add_argument("--target-precision", type=float, default=0.95,
@@ -35,12 +37,18 @@ print(f"  ECE  val: trước {ece(softmax(val_logits, 1.0), y_val):.4f} -> sau {
 
 calib = {"temperature": T}
 thr_val = None
+auto_hide_threshold = None
 if args.task == "toxic":
     p_val = softmax(val_logits, T)[:, 1]
     thr_val = threshold_for_precision(p_val, y_val, args.target_precision)
-    calib["auto_hide_threshold"] = thr_val
+    auto_hide_threshold = AUTO_HIDE_MIN_THRESHOLD
+    calib["auto_hide_threshold"] = auto_hide_threshold
     print(f"\n[Ngưỡng] Ngưỡng nhỏ nhất đạt precision TOXIC >= {args.target_precision:.0%} trên VAL: "
           f"{thr_val if thr_val is not None else 'KHÔNG TÌM ĐƯỢC (model chưa đủ tốt hoặc val quá ít)'}")
+    print(f"  Ngưỡng tự ẩn đang cấu hình: {auto_hide_threshold:.2f}.")
+    if thr_val is not None and thr_val > auto_hide_threshold:
+        print(f"  CẢNH BÁO: ngưỡng {auto_hide_threshold:.2f} có thể không đạt precision "
+              f"mục tiêu; validation cần ít nhất {thr_val:.3f}.")
 
 # ---------- 2) Báo cáo trên các tập test ----------
 for src in ["own", "public"]:
@@ -63,10 +71,11 @@ for src in ["own", "public"]:
 
     if args.task == "toxic":
         p_tox = probs[:, 1]
-        thrs = [0.5, 0.65, 0.85] + ([thr_val] if thr_val else [])
-        print("\nPrecision/Recall của TOXIC theo ngưỡng (hệ thống đang dùng 0.65 = chờ duyệt, 0.85 = tự ẩn):")
+        thrs = [0.5, 0.65, AUTO_HIDE_MIN_THRESHOLD, 0.99]
+        print("\nPrecision/Recall của TOXIC theo ngưỡng (0.65 = chờ duyệt, "
+              f"{AUTO_HIDE_MIN_THRESHOLD:.2f} = ngưỡng tự ẩn mặc định):")
         print_threshold_table(p_tox, y, thrs)
-        use = thr_val or 0.85
+        use = auto_hide_threshold or AUTO_HIDE_MIN_THRESHOLD
         fp = test[(p_tox >= use) & (y == 0)].assign(p_toxic=p_tox[(p_tox >= use) & (y == 0)].round(3))
         print(f"\nCác review TỐT bị ẨN NHẦM ở ngưỡng {use} (nguy hiểm nhất): {len(fp)}")
         for _, r in fp.sort_values("p_toxic", ascending=False).head(15).iterrows():
@@ -88,5 +97,3 @@ data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 data[args.task] = calib
 json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"\nĐã lưu {path}: {data[args.task]}")
-if args.task == "toxic" and thr_val and abs(thr_val - 0.85) > 0.01:
-    print(f"==> Gợi ý: sửa AUTO_HIDE_TOXICITY_CONFIDENCE trong ReviewAiAnalysis.java từ 0.85 thành {thr_val}")

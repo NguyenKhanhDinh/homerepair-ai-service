@@ -35,4 +35,4 @@ for src in ["own", "public"]:
     y = test["y"].values
     print_report(y, probs, labels, f"BASELINE {args.task.upper()} | test {src}")
     if args.task == "toxic":
-        print_threshold_table(probs[:, 1], y, [0.5, 0.65, 0.85])
+        print_threshold_table(probs[:, 1], y, [0.5, 0.65, 0.85, 0.99])

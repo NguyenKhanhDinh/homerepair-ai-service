@@ -27,7 +27,9 @@ reports/           danh sách câu đoán sai
    Gắn nhãn theo quy ước: *chê lịch sự, dù gay gắt, là toxic=0; chửi/xúc phạm/đe dọa là toxic=1.*
    Cần cả hard negative ("giá mắc kinh khủng"), tiếng Việt không dấu, teencode.
 2. `python prepare_data.py` — kiểm tra output: ở ViHSD, `label=1` phải là câu chửi.
-3. `python make_splits.py` — tập **test = review thật** (cần >= 50 dòng `real`).
+3. `python make_splits.py` — khi có >= 50 review thật, giữ 20% làm tập **test thật**,
+   phần còn lại được chia train/validation để có thể fine-tune trên review đã gắn nhãn.
+   Nếu ít hơn 50 review thật, test lấy từ toàn bộ dữ liệu và kết quả chỉ mang tính tham khảo.
 4. `python baseline.py toxic` và `python baseline.py sentiment` — ghi lại số liệu làm mốc.
 5. Train (cần GPU — dùng Kaggle/Colab):
    ```
@@ -76,8 +78,9 @@ Tải `models.zip`, giải nén vào thư mục này trên máy chạy web (ph�
 - toxic && confidence >= **0.85** -> **tự ẩn** (`AUTO_HIDE_TOXICITY_CONFIDENCE`)
 - sentiment NEGATIVE && confidence >= 0.65 -> vào hàng chờ duyệt
 
-`evaluate.py toxic` in ra ngưỡng tự ẩn đạt precision mong muốn. Nếu khác 0.85 nhiều,
-sửa hằng số trong `ReviewAiAnalysis.java`. Chỉ nên tin ngưỡng khi **test là review thật**.
+`REVIEW_AI_AUTO_HIDE_THRESHOLD` có thể override ngưỡng mặc định 0.85 trong cấu hình Tomcat.
+Review toxic có confidence từ 0.65 đến dưới ngưỡng tự ẩn sẽ vào hàng chờ duyệt. Chỉ nên tin
+độ chính xác của ngưỡng khi **test là review thật**.
 
 ## Huấn luyện lại định kỳ
 
