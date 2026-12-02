@@ -1,4 +1,5 @@
-"""Service chạy model cho web Java.   uvicorn server:app --port 8000
+"""Service chạy model cho web Java.
+Chạy: uvicorn server:app --host 127.0.0.1 --port 8000
 - POST /api/chat : giả lập định dạng của Ollama -> ReviewAiClient.java KHÔNG cần sửa
 - POST /analyze  : endpoint gọn {"text": "..."} (để test hoặc dùng sau này)
 - GET  /health"""
@@ -104,15 +105,17 @@ def health():
     return {"status": "ok", "model": MODEL_NAME, "calibration": CALIB}
 
 
+# Dùng "def" (không "async") để FastAPI chạy inference trong threadpool,
+# tránh chặn event loop khi nhiều request đến cùng lúc.
 @app.post("/analyze")
-async def analyze(body: AnalyzeIn):
+def analyze(body: AnalyzeIn):
     return analyze_text(body.text)
 
 
 @app.post("/api/chat")
-async def chat(body: ChatIn):
+def chat(body: ChatIn):
     user = [m for m in body.messages if m.get("role") == "user"]
-    content = user[-1].get("content", "") if user else ""
+    content = str(user[-1].get("content", "")) if user else ""
     if content.startswith(PROMPT_PREFIX):
         content = content[len(PROMPT_PREFIX):]
     result = analyze_text(content)
